@@ -1,0 +1,1178 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kavali Harini – Data Analysis & Electronics Portfolio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg:#eef2f8;
+  --surface:#ffffff;
+  --ink:#1a2147;
+  --muted:#555d80;
+  --line:#d3dae9;
+  --signal:#0f9d94;
+  --noise:#e0447c;
+  --chip:#e3e9f6;
+  --display:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;
+  --body:'Figtree','Segoe UI',system-ui,sans-serif;
+}
+
+* {
+  box-sizing:border-box;
+}
+
+html {
+  scroll-behavior:smooth;
+  scroll-padding-top:70px;
+}
+
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:400 1.05rem/1.65 var(--body);
+}
+
+a { color:inherit; }
+
+.wrap {
+  max-width:1080px;
+  margin:0 auto;
+  padding:0 1.25rem;
+}
+
+h1,h2,h3 {
+  font-family:var(--display);
+  line-height:1.1;
+  margin:0;
+}
+
+h2 {
+  font-size:clamp(1.8rem,4vw,2.5rem);
+  margin-bottom:1.4rem;
+}
+
+p {
+  margin:0 0 1rem;
+  max-width:62ch;
+}
+
+header.top {
+  position:sticky;
+  top:0;
+  z-index:10;
+  background:var(--bg);
+  border-bottom:1px solid var(--line);
+}
+
+header.top .wrap {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:1rem;
+  height:58px;
+}
+
+.logo {
+  font-family:var(--display);
+  font-weight:800;
+  text-decoration:none;
+  font-size:1.15rem;
+}
+
+nav {
+  display:flex;
+  gap:.3rem;
+  font-weight:500;
+  font-size:.95rem;
+  overflow-x:auto;
+}
+
+nav a {
+  text-decoration:none;
+  color:var(--muted);
+  white-space:nowrap;
+  padding:.3rem .8rem;
+  border-radius:999px;
+}
+
+nav a:hover {
+  color:var(--ink);
+}
+
+nav a.on {
+  background:var(--ink);
+  color:white;
+}
+
+section {
+  padding:4rem 0;
+}
+
+.hero {
+  padding:3rem 0 2rem;
+  display:grid;
+  gap:2.5rem;
+  align-items:center;
+  grid-template-columns:1fr;
+}
+
+@media(min-width:820px) {
+  .hero {
+    grid-template-columns:1.3fr 1fr;
+  }
+}
+
+.hero h1 {
+  font-size:clamp(2.6rem,8vw,5.2rem);
+  font-weight:800;
+  letter-spacing:-.03em;
+}
+
+.hero h1 span {
+  display:block;
+  color:var(--signal);
+}
+
+.typed {
+  font-family:var(--display);
+  font-weight:600;
+  font-size:1.35rem;
+  margin:1.1rem 0 .6rem;
+  min-height:1.8rem;
+}
+
+.typed::after {
+  content:"|";
+  color:var(--noise);
+  animation:blink 1s steps(2) infinite;
+}
+
+@keyframes blink {
+  50% { opacity:0; }
+}
+
+.lead {
+  color:var(--muted);
+}
+
+.cta {
+  display:flex;
+  flex-wrap:wrap;
+  gap:.8rem;
+  margin-top:1.4rem;
+}
+
+.btn {
+  display:inline-block;
+  padding:.75rem 1.4rem;
+  border-radius:999px;
+  font-weight:600;
+  text-decoration:none;
+  background:var(--ink);
+  color:white;
+  transition:transform .2s;
+}
+
+.btn:hover {
+  transform:translateY(-2px);
+}
+
+.btn.alt {
+  background:transparent;
+  color:var(--ink);
+  border:2px solid var(--ink);
+}
+
+/* PROFILE PHOTO SECTION */
+
+.avatar {
+  position:relative;
+  width:min(300px,70vw);
+  aspect-ratio:1;
+  margin:0 auto;
+  border-radius:50%;
+  padding:6px;
+  background:linear-gradient(135deg,var(--signal),var(--noise));
+  display:grid;
+  place-items:center;
+}
+
+.avatar img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+  border-radius:50%;
+  border:4px solid var(--surface);
+  display:block;
+}
+
+.orb {
+  position:absolute;
+  background:var(--surface);
+  color:var(--ink);
+  border:1px solid var(--line);
+  border-radius:999px;
+  padding:.3rem .8rem;
+  font:600 .85rem var(--body);
+  box-shadow:0 6px 18px rgba(26,33,71,.15);
+  animation:bob 4s ease-in-out infinite;
+  z-index:2;
+}
+
+.orb:nth-child(2) {
+  top:6%;
+  right:-8%;
+}
+
+.orb:nth-child(3) {
+  bottom:14%;
+  left:-12%;
+  animation-delay:-1.3s;
+}
+
+.orb:nth-child(4) {
+  bottom:-2%;
+  right:4%;
+  animation-delay:-2.6s;
+}
+
+@keyframes bob {
+  50% { transform:translateY(-8px); }
+}
+
+/* ABOUT */
+
+.about {
+  display:grid;
+  gap:2rem;
+  grid-template-columns:1fr;
+}
+
+@media(min-width:800px) {
+  .about {
+    grid-template-columns:1.2fr 1fr;
+  }
+}
+
+.facts {
+  display:grid;
+  gap:.8rem;
+  grid-template-columns:repeat(3,1fr);
+  margin-top:1.2rem;
+}
+
+.fact {
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:.9rem;
+}
+
+.fact b {
+  font-family:var(--display);
+  font-size:1.7rem;
+  display:block;
+}
+
+.fact span {
+  color:var(--muted);
+  font-size:.85rem;
+}
+
+.tabs {
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:1rem;
+}
+
+.tablist {
+  display:flex;
+  gap:.4rem;
+  margin-bottom:1rem;
+  flex-wrap:wrap;
+}
+
+.tablist button {
+  font:600 .95rem var(--body);
+  border:0;
+  border-radius:999px;
+  padding:.5rem 1rem;
+  background:var(--chip);
+  color:var(--ink);
+  cursor:pointer;
+  min-height:44px;
+}
+
+.tablist button[aria-selected="true"] {
+  background:var(--signal);
+  color:#06201e;
+}
+
+.tabs ul {
+  margin:0;
+  padding-left:1.1rem;
+}
+
+.tabs li {
+  margin-bottom:.35rem;
+}
+
+.chips {
+  display:flex;
+  flex-wrap:wrap;
+  gap:.4rem;
+  margin:0;
+  padding:0;
+  list-style:none;
+}
+
+.chips li {
+  background:var(--chip);
+  border-radius:8px;
+  padding:.15rem .6rem;
+  font-size:.88rem;
+  font-weight:500;
+}
+
+/* PROJECTS */
+
+.proj-layout {
+  display:grid;
+  gap:2rem;
+  grid-template-columns:1fr;
+  align-items:start;
+}
+
+@media(min-width:900px) {
+  .proj-layout {
+    grid-template-columns:minmax(0,5fr) minmax(0,7fr);
+  }
+
+  .scope-col {
+    position:sticky;
+    top:90px;
+  }
+}
+
+.scope {
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:1rem;
+}
+
+.scope h3 {
+  font-size:1.1rem;
+  margin-bottom:.6rem;
+}
+
+.scope canvas {
+  width:100%;
+  height:170px;
+  display:block;
+}
+
+.scope-bar {
+  display:flex;
+  align-items:center;
+  gap:.8rem;
+  margin-top:.5rem;
+  font-size:.9rem;
+  font-weight:600;
+}
+
+.scope-bar .n { color:var(--noise); }
+.scope-bar .c { color:var(--signal); }
+
+.scope-bar input {
+  flex:1;
+  accent-color:var(--signal);
+  min-width:0;
+}
+
+.scope small {
+  display:block;
+  color:var(--muted);
+  margin-top:.3rem;
+}
+
+.cards {
+  display:grid;
+  gap:1rem;
+}
+
+.proj {
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:1.4rem;
+  display:flex;
+  flex-direction:column;
+  gap:.5rem;
+  transition:transform .2s;
+}
+
+.proj:hover {
+  transform:translateY(-3px);
+}
+
+.proj h3 {
+  font-size:1.25rem;
+}
+
+.proj p {
+  color:var(--muted);
+  margin:0;
+  font-size:.98rem;
+}
+
+.proj ul {
+  margin:.2rem 0 0;
+  padding-left:1.1rem;
+  color:var(--muted);
+  font-size:.95rem;
+}
+
+.proj .chips {
+  margin-top:.6rem;
+}
+
+.tag {
+  font-size:.85rem;
+  font-weight:600;
+  color:var(--noise);
+}
+
+/* EDUCATION */
+
+.timeline {
+  list-style:none;
+  margin:0;
+  padding:0 0 0 1.4rem;
+  border-left:3px solid var(--line);
+}
+
+.timeline li {
+  position:relative;
+  padding:0 0 1.6rem 1rem;
+}
+
+.timeline li::before {
+  content:"";
+  position:absolute;
+  left:-2.05rem;
+  top:.45rem;
+  width:14px;
+  height:14px;
+  border-radius:50%;
+  background:var(--signal);
+  border:3px solid var(--bg);
+}
+
+.timeline b {
+  font-family:var(--display);
+  font-size:1.2rem;
+}
+
+.timeline span {
+  display:block;
+  color:var(--muted);
+  font-size:.95rem;
+}
+
+.timeline em {
+  font-style:normal;
+  font-weight:600;
+  color:var(--noise);
+}
+
+/* CONTACT */
+
+.contact {
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:28px;
+  padding:2.5rem 1.5rem;
+  text-align:center;
+}
+
+.contact p {
+  margin:0 auto 1.6rem;
+}
+
+.socials {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:1rem;
+}
+
+.soc {
+  display:grid;
+  gap:.4rem;
+  justify-items:center;
+  text-decoration:none;
+  font-size:.85rem;
+  font-weight:600;
+  color:var(--muted);
+  min-width:84px;
+}
+
+.soc i {
+  width:58px;
+  height:58px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:var(--chip);
+  color:var(--ink);
+  transition:all .2s;
+}
+
+.soc svg {
+  width:26px;
+  height:26px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:2;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+
+.soc:hover i {
+  transform:translateY(-4px);
+  color:white;
+}
+
+.soc.li:hover i { background:#0a66c2; }
+.soc.gh:hover i { background:#24292f; }
+.soc.ig:hover i { background:#e0307a; }
+.soc.x:hover i { background:#000; }
+.soc.ml:hover i { background:var(--noise); }
+.soc.ph:hover i { background:var(--signal); }
+
+footer {
+  padding:2rem 0;
+  color:var(--muted);
+  font-size:.9rem;
+  text-align:center;
+}
+
+@media(max-width:640px) {
+  section { padding:2.6rem 0; }
+  .wrap { padding:0 1rem; }
+
+  .hero {
+    padding:1.8rem 0 1rem;
+    gap:2.2rem;
+    text-align:center;
+  }
+
+  .hero .cta { justify-content:center; }
+
+  .hero .lead {
+    margin-left:auto;
+    margin-right:auto;
+  }
+
+  .typed { font-size:1.1rem; }
+
+  .avatar {
+    width:min(230px,62vw);
+  }
+
+  .orb {
+    font-size:.78rem;
+    padding:.2rem .65rem;
+  }
+
+  .facts { gap:.5rem; }
+  .fact { padding:.7rem; }
+  .fact b { font-size:1.4rem; }
+
+  .contact {
+    padding:2rem 1rem;
+  }
+
+  nav a {
+    padding:.3rem .6rem;
+    font-size:.88rem;
+  }
+
+  .logo { font-size:1rem; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto; }
+  .orb,.typed::after { animation:none; }
+  .btn,.proj,.soc i { transition:none; }
+}
+</style>
+</head>
+
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#home">K. Harini</a>
+
+    <nav aria-label="Sections">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+      <a href="https://drive.google.com/file/d/1RbQKvbadNllmGIls2cP3N_pSSVqT6Iq0/view?usp=sharing">Resume</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- HOME SECTION -->
+
+<section id="home">
+<div class="wrap hero">
+
+  <div>
+    <h1>Hi, I’m <span>Kavali Harini</span></h1>
+
+    <div class="typed" id="typed"></div>
+
+    <p class="lead">
+      Electronics and Communication Engineering graduate who turns raw data and noisy signals into clear dashboards and insights.
+    </p>
+
+    <div class="cta">
+      <a class="btn" href="#projects">View projects</a>
+      <a class="btn alt" href="#contact">Contact me</a>
+    </div>
+  </div>
+
+  <!-- PROFILE PHOTO -->
+
+  <div class="avatar">
+    <img src="D:\fsd 2\my-react-app\public\harini.jpeg" alt="Kavali Harini Profile Photo">
+
+    <span class="orb">Python</span>
+    <span class="orb">Power BI</span>
+    <span class="orb">SQL</span>
+  </div>
+
+</div>
+</section>
+
+<!-- ABOUT SECTION -->
+
+<section id="about">
+<div class="wrap">
+
+  <h2>About me</h2>
+
+  <div class="about">
+
+    <div>
+      <p>
+        I’m a responsible, motivated Electronics and Communication Engineering graduate who enjoys data analysis and technology.
+      </p>
+
+      <p>
+        I work with Python, Power BI and Excel, and I’ve built projects in dashboard creation, KPIs, PivotTables, charts and business reporting. I learn quickly and enjoy working in a team.
+      </p>
+
+      <div class="facts">
+        <div class="fact">
+          <b>3</b>
+          <span>Projects built</span>
+        </div>
+
+        <div class="fact">
+          <b>8,523</b>
+          <span>Records in Blinkit dashboard</span>
+        </div>
+
+        <div class="fact">
+          <b>3</b>
+          <span>Certifications</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="tabs">
+
+      <div class="tablist" role="tablist">
+        <button role="tab" aria-selected="true" data-t="t1">Skills</button>
+        <button role="tab" aria-selected="false" data-t="t2">Certifications</button>
+        <button role="tab" aria-selected="false" data-t="t3">Activities</button>
+      </div>
+
+      <div id="t1" role="tabpanel">
+        <ul class="chips" style="margin-bottom:.8rem">
+          <li>Python</li>
+          <li>Advanced SQL</li>
+          <li>Power BI</li>
+          <li>Advanced Excel</li>
+          <li>Statistics</li>
+        </ul>
+
+        <ul class="chips">
+          <li>NumPy</li>
+          <li>Pandas</li>
+          <li>Matplotlib</li>
+          <li>Seaborn</li>
+          <li>Teamwork</li>
+          <li>Self-learning</li>
+          <li>Adaptability</li>
+        </ul>
+      </div>
+
+      <div id="t2" role="tabpanel" hidden>
+        <ul>
+          <li>Certificate in Embedded System</li>
+          <li>Certificate in Cloud Practitioner</li>
+          <li>Certificate in Coding</li>
+        </ul>
+      </div>
+
+      <div id="t3" role="tabpanel" hidden>
+        <ul>
+          <li>Smart India Internal Campus Hackathon</li>
+          <li>Coding competition</li>
+          <li>Member, Student Activity Club at RGMCET</li>
+          <li>Workshops</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- PROJECTS SECTION -->
+
+<section id="projects">
+<div class="wrap">
+
+  <h2>Projects</h2>
+
+  <div class="proj-layout">
+
+    <div class="scope-col">
+      <div class="scope">
+
+        <h3>EEG artifact suppression, live</h3>
+
+        <canvas id="sig" role="img" aria-label="EEG-style signal visualization"></canvas>
+
+        <div class="scope-bar">
+          <span class="n">Noisy</span>
+          <input id="amt" type="range" min="0" max="100" value="12" aria-label="Artifact suppression amount">
+          <span class="c">Clean</span>
+        </div>
+
+        <small>Drag the slider to see the idea behind my EEG project.</small>
+
+      </div>
+    </div>
+
+    <div class="cards">
+
+      <article class="proj">
+        <span class="tag">Signal processing</span>
+
+        <h3>Adaptive Spectrum-Based Artifact Suppression for Single-Channel EEG</h3>
+
+        <p>
+          Removes noise and artifacts from single-channel EEG while keeping the important brain activity.
+        </p>
+
+        <ul>
+          <li>Applied FFT, IFFT and STMS algorithms to find and suppress disturbances.</li>
+          <li>Rebuilt cleaner EEG signals from frequency-domain analysis.</li>
+          <li>Reduced artifacts from eye movement, muscle activity and interference.</li>
+        </ul>
+
+        <ul class="chips">
+          <li>Python</li>
+          <li>MATLAB</li>
+          <li>Jupyter Notebook</li>
+          <li>SciPy</li>
+        </ul>
+      </article>
+
+      <article class="proj">
+        <span class="tag">VLSI design</span>
+
+        <h3>CMOS NOR Gate Design and Analysis</h3>
+
+        <p>
+          Designed and simulated a NOR gate with PMOS and NMOS transistors.
+        </p>
+
+        <ul>
+          <li>Verified function using Verilog.</li>
+          <li>Simulated in LTspice and drew layouts in Microwind.</li>
+          <li>Evaluated power consumption, propagation delay and noise margin.</li>
+        </ul>
+
+        <ul class="chips">
+          <li>Verilog</li>
+          <li>LTspice</li>
+          <li>Microwind</li>
+        </ul>
+      </article>
+
+      <article class="proj">
+        <span class="tag">Business intelligence</span>
+
+        <h3>Blinkit Grocery Sales Analysis</h3>
+
+        <p>
+          An interactive Power BI dashboard on a grocery dataset of 8,523 records.
+        </p>
+
+        <ul>
+          <li>Analysed sales, item types, fat content, outlet characteristics, item visibility, weight and ratings.</li>
+          <li>Created interactive visual reports for business analysis.</li>
+        </ul>
+
+        <ul class="chips">
+          <li>Power BI</li>
+          <li>Power Query</li>
+          <li>Data visualisation</li>
+        </ul>
+      </article>
+
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- EDUCATION SECTION -->
+
+<section id="education">
+<div class="wrap">
+
+  <h2>Education</h2>
+
+  <ol class="timeline">
+
+    <li>
+      <em>2022–2026</em><br>
+      <b>B.Tech, Electronics and Communication Engineering</b>
+      <span>Rajeev Gandhi Memorial College of Engineering and Technology, Nandyal · CGPA 6.1</span>
+    </li>
+
+    <li>
+      <em>2020–2022</em><br>
+      <b>Intermediate</b>
+      <span>Narayana Junior College, Anantapuram · 79%</span>
+    </li>
+
+    <li>
+      <em>2019–2020</em><br>
+      <b>SSC</b>
+      <span>Z.P.H High School, Gundlapalli · 95%</span>
+    </li>
+
+  </ol>
+</div>
+</section>
+
+<!-- CONTACT SECTION -->
+
+<section id="contact">
+<div class="wrap">
+
+  <div class="contact">
+
+    <h2>Let’s connect</h2>
+
+    <p>
+      I’m open to data analysis and technology roles, internships and collaborations. Pick any option below.
+    </p>
+
+    <div class="socials">
+
+      
+      <a class="soc gh" href="https://github.com/kavaliharini77-commits" target="_blank" rel="noopener">
+        <i>GH</i>GitHub
+      </a>
+
+      <a class="soc ig" href="https://www.instagram.com/itsmeharini_84?utm_source=qr&jplx=dGxhMXBiYWJmMG40" target="_blank" rel="noopener">
+        <i>IG</i>Instagram
+      </a>
+
+     
+
+      <a class="soc ml" href="mailto:kavaliharini77@gmail.com">
+        <i>@</i>Email
+      </a>
+
+      <a class="soc ph" href="tel:+918639421624">
+        <i>☎</i>Call
+      </a>
+
+    </div>
+  </div>
+</div>
+</section>
+
+</main>
+
+<footer>
+© 2026 Kavali Harini. All rights reserved.
+</footer>
+
+<script>
+
+// TYPING ANIMATION
+
+(function() {
+
+  var roles = [
+    'Data Analyst',
+    'Power BI Dashboard Builder',
+    'Python Learner',
+    'Electronics Engineer'
+  ];
+
+  var ri = 0;
+  var ci = 0;
+  var del = false;
+  var el = document.getElementById('typed');
+
+  function tick() {
+    var word = roles[ri];
+
+    ci += del ? -1 : 1;
+    el.textContent = word.slice(0, ci);
+
+    var delay = del ? 40 : 80;
+
+    if (!del && ci === word.length) {
+      del = true;
+      delay = 1400;
+    } else if (del && ci === 0) {
+      del = false;
+      ri = (ri + 1) % roles.length;
+      delay = 300;
+    }
+
+    setTimeout(tick, delay);
+  }
+
+  tick();
+
+})();
+
+
+// ABOUT SECTION TABS
+
+(function() {
+
+  var tabs = document.querySelectorAll('.tablist button');
+
+  tabs.forEach(function(button) {
+
+    button.addEventListener('click', function() {
+
+      tabs.forEach(function(tab) {
+
+        var active = tab === button;
+
+        tab.setAttribute('aria-selected', active);
+
+        document.getElementById(tab.dataset.t).hidden = !active;
+
+      });
+
+    });
+
+  });
+
+})();
+
+
+// EEG SIGNAL VISUALIZATION
+
+(function() {
+
+  var cv = document.getElementById('sig');
+  var ctx = cv.getContext('2d');
+  var amt = document.getElementById('amt');
+
+  var N = 400;
+  var noise = [];
+  var spikes = [];
+  var t = 0;
+  var W = 0;
+  var H = 0;
+  var dpr = 1;
+
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  for (var i = 0; i < N; i++) {
+    noise.push(Math.random() * 2 - 1);
+    spikes.push(Math.random() < 0.03 ? (Math.random() * 2 - 1) * 3 : 0);
+  }
+
+  function size() {
+    dpr = window.devicePixelRatio || 1;
+    W = cv.clientWidth;
+    H = cv.clientHeight;
+    cv.width = W * dpr;
+    cv.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function base(x, ph) {
+    return Math.sin(x * 6.2832 * 3 + ph) * 0.45 +
+           Math.sin(x * 6.2832 * 7 + ph * 1.7) * 0.2 +
+           Math.sin(x * 6.2832 * 1.2 - ph * .5) * 0.25;
+  }
+
+  function draw() {
+
+    var style = getComputedStyle(document.documentElement);
+
+    var cSig = style.getPropertyValue('--signal').trim();
+    var cNoi = style.getPropertyValue('--noise').trim();
+    var cLine = style.getPropertyValue('--line').trim();
+
+    ctx.clearRect(0, 0, W, H);
+
+    ctx.strokeStyle = cLine;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+
+    for (var g = 1; g < 4; g++) {
+      ctx.moveTo(0, H * g / 4);
+      ctx.lineTo(W, H * g / 4);
+    }
+
+    ctx.stroke();
+
+    var k = 1 - amt.value / 100;
+    var off = Math.floor(t * 30);
+    var mid = H / 2;
+    var sc = H * 0.32;
+
+    function line(color, width, fn) {
+
+      ctx.strokeStyle = color;
+      ctx.lineWidth = width;
+      ctx.lineJoin = 'round';
+      ctx.beginPath();
+
+      for (var i = 0; i < N; i++) {
+
+        var x = i / (N - 1);
+        var y = mid - fn(i, x) * sc;
+
+        if (i === 0) {
+          ctx.moveTo(x * W, y);
+        } else {
+          ctx.lineTo(x * W, y);
+        }
+
+      }
+
+      ctx.stroke();
+    }
+
+    if (k > 0.01) {
+
+      line(cNoi, 1.4, function(i, x) {
+
+        var j = (i + off) % N;
+
+        return base(x, t * .6) +
+               k * (noise[j] * 0.55 + spikes[j] * 0.6);
+
+      });
+
+    }
+
+    line(cSig, 3, function(i, x) {
+      return base(x, t * .6);
+    });
+
+  }
+
+  function loop() {
+    t += 0.016;
+    draw();
+
+    if (!reduce) {
+      requestAnimationFrame(loop);
+    }
+  }
+
+  size();
+
+  window.addEventListener('resize', function() {
+    size();
+    draw();
+  });
+
+  amt.addEventListener('input', draw);
+
+  loop();
+
+})();
+
+
+// NAVIGATION ACTIVE SECTION
+
+(function() {
+
+  var links = document.querySelectorAll('nav a');
+
+  if ('IntersectionObserver' in window) {
+
+    var observer = new IntersectionObserver(function(entries) {
+
+      entries.forEach(function(entry) {
+
+        if (entry.isIntersecting) {
+
+          links.forEach(function(link) {
+
+            link.classList.toggle(
+              'on',
+              link.getAttribute('href') === '#' + entry.target.id
+            );
+
+          });
+
+        }
+
+      });
+
+    }, {
+      rootMargin: '-45% 0px -50% 0px'
+    });
+
+    document.querySelectorAll('main section').forEach(function(section) {
+      observer.observe(section);
+    });
+
+  }
+
+})();
+
+</script>
+
+</body>
+</html>
